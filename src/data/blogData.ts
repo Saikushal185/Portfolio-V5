@@ -43,6 +43,27 @@ export interface BlogCollection {
 
 export const BLOG_POSTS: BlogPost[] = [
     {
+        id: "what-0-83-percentage-points-means-for-a-game",
+        slug: "what-0-83-percentage-points-means-for-a-game",
+        title: "What 0.83 Percentage Points Means for a Game",
+        excerpt: "A small change in seven-day retention becomes easier to judge when you count the players affected.",
+        lede: "In the Cookie Cats experiment, players encountered their first gate at level 30 or level 40. Seven-day retention was about 18.95% in the earlier group and 18.11% in the later one. Those two percentages are easy to skim past.",
+        body: [
+            { kind: 'h2', text: "Put both groups on the same scale" },
+            { kind: 'p', text: "The underlying difference was about 0.83 percentage points. Applied to 10,000 comparable new players, that works out to roughly 83 fewer people returning on day seven with the later gate. The published percentages are rounded, so subtracting them by hand gives a slightly different last digit." },
+            { kind: 'p', text: "That’s an illustration of the observed effect at a common scale. A future group could behave differently, especially if the mix of players changes." },
+            { kind: 'h2', text: "Keep the two windows separate" },
+            { kind: 'p', text: "The one-day result was less clear, with a p-value of 0.0704. By day seven the p-value was 0.0013. Collapsing those results into a single claim about engagement would lose the timing of the effect." },
+            { kind: 'p', text: "For a team trying to keep players coming back a week later, I’d keep the gate at level 30. I’d also keep the player count in the decision memo. It gives a designer something concrete to weigh against the benefit of changing the level." },
+        ],
+        category: "Data Analyst",
+        topic: "Experiments",
+        date: "2026-08-04",
+        readTime: "1 min read",
+        tags: ["Experiments","Data Analyst"],
+        popularity: 0,
+    },
+    {
         id: "the-feature-that-arrives-five-minutes-late",
         slug: "the-feature-that-arrives-five-minutes-late",
         title: "The Feature That Arrives Five Minutes Late",
