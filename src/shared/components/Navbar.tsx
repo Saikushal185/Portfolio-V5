@@ -160,7 +160,7 @@ export default function Navbar() {
                         aria-expanded={menuOpen}
                         aria-controls="mobile-nav"
                         aria-label={menuOpen ? "Close menu" : "Open menu"}
-                        className="grid h-9 w-9 place-items-center rounded-pill border border-line text-ink-soft transition-colors duration-150 hover:border-sun/60 hover:text-sun md:hidden"
+                        className="grid h-11 w-11 place-items-center rounded-pill border border-line text-ink-soft transition-colors duration-150 hover:border-sun/60 hover:text-sun md:hidden"
                     >
                         {menuOpen ? (
                             <X className="h-4 w-4" aria-hidden="true" />

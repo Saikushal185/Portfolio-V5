@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import type { ReactNode } from "react";
 import { RevealEyebrow, RevealText } from "../motion/Reveal";
 import { Citrus, Daisy, DeckChair, Leaf, SunHat, Waves } from "./doodleArt";
@@ -43,6 +44,7 @@ export default function Section({
     children,
     className = "",
 }: Props) {
+    const { pathname } = useLocation();
     return (
         <section
             id={id}
@@ -62,7 +64,7 @@ export default function Section({
                     {eyebrow && <RevealEyebrow className="eyebrow mb-4">{eyebrow}</RevealEyebrow>}
                     {title && (
                         <RevealText
-                            as="h2"
+                            as={pathname === "/" ? "h2" : "h1"}
                             per="word"
                             preset="fade-in-blur"
                             className="font-display text-section font-bold"
