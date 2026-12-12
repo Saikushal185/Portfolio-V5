@@ -7,7 +7,8 @@
         "dev": "vite",
         "build": "tsc && vite build && node tools/generate-sitemap.mjs",
         "lint": "eslint src --max-warnings 0",
-        "preview": "node tools/preview.mjs"
+        "preview": "node tools/preview.mjs",
+        "test": "node --test tests/gateway.test.mjs && playwright test"
     },
     "dependencies": {
         "@radix-ui/react-scroll-area": "^1.2.18",
