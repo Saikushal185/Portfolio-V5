@@ -43,6 +43,27 @@ export interface BlogCollection {
 
 export const BLOG_POSTS: BlogPost[] = [
     {
+        id: "the-orders-missing-from-the-delivery-report",
+        slug: "the-orders-missing-from-the-delivery-report",
+        title: "The Orders Missing from the Delivery Report",
+        excerpt: "A delivery dashboard can look better as the backlog gets worse. The clue is which orders qualify for the chart.",
+        lede: "Imagine a warehouse with 100 orders due yesterday. Ninety arrived on time, two arrived late and eight are still on a truck. How did the warehouse do?",
+        body: [
+            { kind: 'h2', text: "Two answers from one manifest" },
+            { kind: 'p', text: "A report built from delivery scans gives you 90 out of 92, or 97.8% on time. That tells you something useful about completed deliveries. But a customer waiting for one of those eight parcels would have a fair objection to being left out." },
+            { kind: 'p', text: "If the question is how often the warehouse kept yesterday’s promise, start with all 100 orders due. The answer is 90%. The missing eight account for most of the misses. They’re also the ones someone can still do something about." },
+            { kind: 'h2', text: "Start with the promise" },
+            { kind: 'p', text: "I’d build the report from the promised delivery date and join the latest scan onto each order. A missing scan stays visible. If scans can arrive late, give those cases a separate status until the feed catches up." },
+            { kind: 'p', text: "Beside the percentage, I’d put a link to the eight unresolved orders, sorted by time overdue. That gives the morning shift a place to start." },
+        ],
+        category: "Data Analyst",
+        topic: "Operations",
+        date: "2026-12-04",
+        readTime: "1 min read",
+        tags: ["Operations","Data Analyst"],
+        popularity: 0,
+    },
+    {
         id: "when-the-right-citation-backs-the-wrong-answer",
         slug: "when-the-right-citation-backs-the-wrong-answer",
         title: "When the Right Citation Backs the Wrong Answer",
