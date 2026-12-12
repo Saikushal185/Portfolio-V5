@@ -29,7 +29,7 @@ export const privacyDoc: LegalDoc = {
                     subheading: "Information You Provide",
                     list: [
                         "Contact details you provide through forms or direct messages",
-                        "Content of inquiries or requests submitted via chat or email",
+                        "Your note and when it arrived, or the message and sender address if you email me",
                         "Any other information you voluntarily share while engaging with me",
                     ],
                 },
@@ -38,9 +38,8 @@ export const privacyDoc: LegalDoc = {
                     list: [
                         "Browser type and version",
                         "Operating system",
-                        "Anonymized IP address or general location data",
-                        "Pages viewed, time spent, and referring URLs",
-                        "Device identifiers or other diagnostic data",
+                        "To prevent spam, the server uses a keyed fingerprint of your IP address. Note limits cover 24 hours and login limits cover 15 minutes. Expired entries are cleared on the next valid request. The inbox does not store IP addresses.",
+                        "The private inbox uses a session cookie that expires after 15 minutes of inactivity. Your theme choice stays in this browser. Email drafts open in your own mail app and require you to send them.",
                     ],
                 },
             ],

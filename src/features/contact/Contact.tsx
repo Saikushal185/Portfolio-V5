@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { configured, request } from "../../lib/backend";
+import { useState, useRef } from "react";
 import { Mail, MapPin, Send, Loader2, Check } from "lucide-react";
 import { profile } from "../../data/profile";
 import Section from "../../shared/components/Section";
@@ -14,48 +15,66 @@ export default function Contact() {
     const [error, setError] = useState("");
     const motionOK = useMotionOK();
 
-    // Matches the existing `messages` table: an anonymous note plus the user
-    // agent. No name or email field, because there are no columns for them.
+    const pending = useRef(false);
+    const [copyHint, setCopyHint] = useState("");
+    const emailDraft = "mailto:" + profile.email + "?subject=Portfolio%20note&body=" + encodeURIComponent(message.trim());
+
+    const copy = async () => {
+        try {
+            await navigator.clipboard.writeText(message.trim());
+            setCopyHint("Copied. Paste your note into your email app.");
+        } catch {
+            document.querySelector<HTMLTextAreaElement>("#note")?.select();
+            setCopyHint("Select Copy, then paste into your email app.");
+        }
+    };
+
     const send = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!message.trim()) {
+        if (pending.current) return;
+        const draft = message.trim();
+        if (!draft) {
             setStatus("error");
-            setError("Write something first — the note is empty.");
+            setError("Write a note first.");
             return;
         }
+        if (!configured) {
+            window.location.href = emailDraft;
+            setCopyHint("Send the draft in your email app. If it didn't open, copy your note below.");
+            return;
+        }
+        pending.current = true;
         setStatus("sending");
-        setError("");
-
-        // The client is ~57KB gzipped and most visitors never send anything, so
-        // it stays off the critical path until someone actually submits.
-        const { supabase, isSupabaseConfigured } = await import("../../lib/supabase");
-
-        if (!isSupabaseConfigured) {
+        setCopyHint("");
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 12000);
+        try {
+            const result = await request("note", { message: draft }, controller.signal);
+            if (result.status === 429) {
+                setStatus("error");
+                setError("The note limit has been reached. Please email your draft or try again later.");
+                return;
+            }
+            if (result.status !== 201) throw Error("Delivery failed");
+            setStatus("sent");
+            setMessage("");
+        } catch {
             setStatus("error");
-            setError("The message box isn't connected right now. Email works.");
-            return;
+            setError("Delivery couldn't be confirmed. Your draft is here. Try again or send it by email.");
+        } finally {
+            clearTimeout(timer);
+            pending.current = false;
         }
-
-        const { error: insertError } = await supabase
-            .from("messages")
-            .insert([{ message: message.trim(), user_agent: navigator.userAgent }]);
-
-        if (insertError) {
-            setStatus("error");
-            setError("That didn't send. Try again, or email me directly.");
-            return;
-        }
-
-        setStatus("sent");
-        setMessage("");
     };
 
     return (
         <Section
             id="contact"
             eyebrow="Contact"
-            title="Leave a note, or just email me."
-            lede="I read everything. The box below is anonymous — no name, no address, nothing tracked beyond the browser you sent it from."
+            title={configured ? "Leave a note, or just email me." : "Send me an email."}
+            lede={configured
+                ? "Include your email if you’d like a reply. Each IP address can send up to three notes in 24 hours."
+                : "Write your note here, then send it in your email app. You can also copy it and email me directly."}
         >
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <form onSubmit={send} className="card-surface p-6 sm:p-8">
@@ -68,16 +87,20 @@ export default function Contact() {
                     <textarea
                         id="note"
                         value={message}
+                        readOnly={status === "sending"}
+                        aria-describedby="note-count"
                         onChange={(e) => {
                             setMessage(e.target.value);
+                            setCopyHint("");
                             if (status !== "idle") setStatus("idle");
                         }}
                         rows={6}
                         maxLength={2000}
-                        placeholder="A question, a role, a correction on one of the projects…"
+                        placeholder="A question, a role or feedback on a project…"
                         className="w-full resize-y rounded-card border border-line bg-surface px-4 py-3 text-ink placeholder:text-ink-faint focus:border-sun focus:outline-none"
                     />
 
+                    <p id="note-count" className="mt-2 text-right font-mono text-xs text-ink-faint">{message.length} / 2000</p>
                     <div className="mt-5 flex flex-wrap items-center gap-4">
                         <button
                             type="submit"
@@ -102,7 +125,7 @@ export default function Contact() {
                                         ? "Sending"
                                         : status === "sent"
                                           ? "Sent"
-                                          : "Send note";
+                                          : configured ? "Send note" : "Open email app";
                                 return motionOK ? (
                                     <TextMorph as="span">{label}</TextMorph>
                                 ) : (
@@ -111,13 +134,19 @@ export default function Contact() {
                             })()}
                         </button>
 
+                        {message.trim() && status !== "sending" && (
+                            <>
+                                {configured && <a href={emailDraft} className="text-sm font-semibold text-sun underline">Email draft</a>}
+                                <button type="button" onClick={copy} className="text-sm font-semibold text-sun underline">Copy note</button>
+                            </>
+                        )}
                         <span
                             role="status"
                             aria-live="polite"
                             className={`text-sm ${status === "error" ? "text-ember" : "text-ink-soft"}`}
                         >
                             {status === "sent" && "Delivered. Thanks for reading."}
-                            {status === "error" && error}
+                            {status === "error" && error} {copyHint}
                         </span>
                     </div>
                 </form>
