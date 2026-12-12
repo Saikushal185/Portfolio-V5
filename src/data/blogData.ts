@@ -43,6 +43,27 @@ export interface BlogCollection {
 
 export const BLOG_POSTS: BlogPost[] = [
     {
+        id: "the-refund-that-appeared-three-times",
+        slug: "the-refund-that-appeared-three-times",
+        title: "The Refund That Appeared Three Times",
+        excerpt: "How an ordinary join turns one refund into three and why DISTINCT can hide the mistake.",
+        lede: "One order has three items and a single ₹200 refund. Join order items to refunds on order ID and sum the refund column. The report says ₹600. Every row in the result looks reasonable on its own.",
+        body: [
+            { kind: 'h2', text: "Write down what one row represents" },
+            { kind: 'p', text: "The refund belongs to the order. The joined table has one row per item. Copying the refund onto every item changes how often the amount contributes to the total." },
+            { kind: 'p', text: "SUM(DISTINCT amount) looks tempting until a second order also receives ₹200. The two genuine refunds now collapse into one. Equal amounts tell you nothing about whether two payments are the same transaction." },
+            { kind: 'h2', text: "Build a tiny reconciliation case" },
+            { kind: 'p', text: "For an order-level report, I aggregate item revenue by order and refunds by order separately. Then I join those totals. I keep a test with one three-item order, another order with an equal refund and a third with no refund at all." },
+            { kind: 'p', text: "The final report should show all three orders and ₹400 in refunds. If the team needs refunds by item, we need an allocation rule or an item reference from the source. SQL can’t infer which shirt was returned." },
+        ],
+        category: "Data Analyst",
+        topic: "SQL",
+        date: "2026-06-04",
+        readTime: "1 min read",
+        tags: ["SQL","Data Analyst"],
+        popularity: 0,
+    },
+    {
         id: "which-twenty-cases-would-you-review",
         slug: "which-twenty-cases-would-you-review",
         title: "Which Twenty Cases Would You Review?",
