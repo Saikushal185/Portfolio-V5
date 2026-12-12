@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useRef, useId, useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MoreHorizontal } from "lucide-react";
 import { Icon } from "../iconMap";
@@ -63,6 +63,29 @@ export default function TileGrid({
     const motionOK = useMotionOK();
     const [activeId, setActiveId] = useState<string | null>(null);
 
+    const grid = useRef<HTMLDivElement>(null);
+    const previous = useRef<string | null>(null);
+    useEffect(() => {
+        if (!grid.current) return;
+        const old = previous.current;
+        previous.current = activeId;
+        if (!old && !activeId) return;
+        const target = activeId
+            ? Array.from(grid.current.querySelectorAll<HTMLButtonElement>('[data-collapse]'))
+                .find(button => button.dataset.collapse === activeId)
+            : Array.from(grid.current.querySelectorAll<HTMLButtonElement>('[data-tile]'))
+                .find(button => button.dataset.tile === old);
+        target?.focus({ preventScroll: true });
+        // Scroll the stationary wrapper, not a transformed Motion element.
+        if (activeId) grid.current.scrollIntoView({ block: "start", behavior: "instant" });
+        else if (target) {
+            const timer = setTimeout(() => {
+                if (document.activeElement === target) target.scrollIntoView({ block: "center" });
+            }, 620);
+            return () => clearTimeout(timer);
+        }
+    }, [activeId]);
+
     const active = items.find((i) => i.id === activeId) ?? null;
     const rest = active ? items.filter((i) => i.id !== active.id) : items;
 
@@ -96,9 +119,9 @@ export default function TileGrid({
                     >
                         <Mark item={item} />
                         <div className="mt-6">
-                            <h4 className="font-display text-base font-semibold text-ink">
+                            <h3 className="font-display text-base font-semibold text-ink">
                                 {item.title}
-                            </h4>
+                            </h3>
                             {item.value && (
                                 <p className="mt-1 font-mono text-xs text-ink-faint">{item.value}</p>
                             )}
@@ -111,7 +134,7 @@ export default function TileGrid({
     }
 
     return (
-        <div className={className}>
+        <div ref={grid} className={className} style={{scrollMarginTop: "6rem"}}>
             <motion.div layout className="flex flex-col gap-3">
                 <AnimatePresence mode="popLayout">
                     {active && (
@@ -125,6 +148,7 @@ export default function TileGrid({
                                 <Mark item={active} big />
                                 <button
                                     type="button"
+                                    data-collapse={active.id}
                                     onClick={() => setActiveId(null)}
                                     className="rounded-pill border border-line px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-widest text-ink-soft transition-colors duration-150 hover:border-sun/60 hover:text-sun"
                                 >
@@ -133,12 +157,12 @@ export default function TileGrid({
                             </div>
 
                             <div className="mt-6">
-                                <motion.h4
+                                <motion.h3
                                     layout="position"
                                     className="font-display text-xl font-bold text-ink"
                                 >
                                     {active.title}
-                                </motion.h4>
+                                </motion.h3>
                                 {active.value && (
                                     <p className="mt-1 font-mono text-xs text-ink-faint">
                                         {active.value}
@@ -154,7 +178,7 @@ export default function TileGrid({
                     layout
                     className={`grid gap-3 ${
                         active
-                            ? "grid-cols-2 sm:grid-cols-3"
+                            ? "grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3"
                             : columns === 3
                               ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
                               : "grid-cols-1 sm:grid-cols-2"
@@ -165,6 +189,7 @@ export default function TileGrid({
                             key={item.id}
                             type="button"
                             layoutId={`${scope}-${item.id}`}
+                            data-tile={item.id}
                             onClick={() => setActiveId(item.id)}
                             aria-label={`Open ${item.title}`}
                             transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
