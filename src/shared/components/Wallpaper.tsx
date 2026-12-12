@@ -9,7 +9,7 @@ interface Props {
 }
 
 const POS = {
-    top: "top-0 h-[46rem]",
+    top: "top-0 h-full lg:h-[46rem]",
     bottom: "bottom-0 h-[26rem]",
     cover: "inset-y-0",
 } as const;

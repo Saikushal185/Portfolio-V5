@@ -25,9 +25,9 @@
 
     --c-ink: 42 31 23;
     --c-ink-soft: 92 74 59;
-    --c-ink-faint: 119 97 77;
+    --c-ink-faint: 99 77 57;
 
-    --c-sun: 154 91 8; /* burnt amber — carries text and icons, 4.6:1 on paper */
+    --c-sun: 137 76 5; /* burnt amber — carries text and icons, 4.6:1 on paper */
     --c-shade: 62 91 74; /* deep garden green */
     --c-ember: 179 58 22; /* hot orange, sparing — 5.5:1 on card */
     --c-line: 228 207 178;
@@ -57,10 +57,10 @@
 
     --c-ink: 221 230 240;
     --c-ink-soft: 168 182 201;
-    --c-ink-faint: 116 132 153;
+    --c-ink-faint: 155 173 196;
 
     --c-sun: 240 168 92; /* the lamp — the only warm thing left */
-    --c-shade: 104 150 131;
+    --c-shade: 142 193 169;
     --c-ember: 232 122 88;
     --c-line: 46 60 79;
     --c-shadow: 5 9 17; /* cool near-black */
@@ -86,10 +86,10 @@
 
         --c-ink: 221 230 240;
         --c-ink-soft: 168 182 201;
-        --c-ink-faint: 116 132 153;
+        --c-ink-faint: 155 173 196;
 
         --c-sun: 240 168 92;
-        --c-shade: 104 150 131;
+        --c-shade: 142 193 169;
         --c-ember: 232 122 88;
         --c-line: 46 60 79;
         --c-shadow: 5 9 17;
@@ -240,6 +240,8 @@
    Faint on purpose: this is wallpaper, and the cards above it are opaque.
 --------------------------------------------------------------------- */
 .doodle-layer {
+    /* Keep moving lines away from text and the sticky navigation. */
+    mask-image: linear-gradient(to right, black, transparent 10%, transparent 90%, black);
     position: fixed;
     inset: 0;
     z-index: 0;
@@ -467,4 +469,14 @@ html.is-travelling .grain::before {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* 60/30/10 visual hierarchy: canvas, panels and typography, amber accents. */
+:focus-visible { outline: 2px solid rgb(var(--c-sun)); outline-offset: 4px; }
+main, [role="dialog"] { overflow-wrap: anywhere; }
+button, a { touch-action: manipulation; }
+@media (max-width: 639px) {
+    main .shell { padding-block: 2.75rem; }
+    main .shell > header { margin-bottom: 2rem; }
+    .doodle-layer { display: none; }
 }
