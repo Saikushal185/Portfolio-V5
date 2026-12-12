@@ -43,6 +43,27 @@ export interface BlogCollection {
 
 export const BLOG_POSTS: BlogPost[] = [
     {
+        id: "a-forecast-that-gets-the-week-right-and-monday-wrong",
+        slug: "a-forecast-that-gets-the-week-right-and-monday-wrong",
+        title: "A Forecast That Gets the Week Right and Monday Wrong",
+        excerpt: "Two daily forecasts can miss every staffing decision and still add up to a perfect total.",
+        lede: "A café expects 100 orders on Monday and 100 on Tuesday. It gets 140 on Monday and 60 on Tuesday. The two-day forecast is exactly right. The Monday queue is still out the door.",
+        body: [
+            { kind: 'h2', text: "Decide which errors can cancel" },
+            { kind: 'p', text: "For a buyer ordering shelf-stable supplies once for both days, the total might be the useful number. For the shift manager, Tuesday’s spare capacity can’t help Monday’s customers. The forecast missed by 40 orders on each day." },
+            { kind: 'p', text: "Taking the absolute error before adding gives 80 orders of error across 200 actual orders. Taking it after adding gives zero. That one change in calculation describes two very different jobs." },
+            { kind: 'h2', text: "Score the schedule people actually use" },
+            { kind: 'p', text: "I’d save the forecast available when the rota was locked. A revision on Sunday evening can look wonderfully accurate even if staffing had to be settled on Thursday." },
+            { kind: 'p', text: "Then I’d report the busiest understaffed days beside the weekly total. A manager can tell me whether an extra person would have helped on those days. That answer is worth more than another decimal place." },
+        ],
+        category: "Data Scientist",
+        topic: "Forecasting",
+        date: "2026-09-04",
+        readTime: "1 min read",
+        tags: ["Forecasting","Data Scientist"],
+        popularity: 0,
+    },
+    {
         id: "what-0-83-percentage-points-means-for-a-game",
         slug: "what-0-83-percentage-points-means-for-a-game",
         title: "What 0.83 Percentage Points Means for a Game",
