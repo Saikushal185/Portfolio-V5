@@ -19,7 +19,7 @@ export default function BlogPage() {
             category === "All"
                 ? BLOG_POSTS
                 : BLOG_POSTS.filter((p) => p.category === category);
-        return [...list].sort((a, b) => b.popularity - a.popularity);
+        return [...list].sort((a, b) => b.date.localeCompare(a.date));
     }, [category]);
 
     return (
@@ -60,7 +60,7 @@ export default function BlogPage() {
                             >
                                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[0.7rem] uppercase tracking-widest text-ink-faint">
                                     <span className="text-shade">{post.topic}</span>
-                                    <span>{post.date}</span>
+                                    <time dateTime={post.date}>{post.date}</time>
                                     <span>{post.readTime}</span>
                                 </div>
 
