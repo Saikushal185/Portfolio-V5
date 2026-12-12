@@ -69,7 +69,7 @@ export const projects: Project[] = [
     {
         title: "A/B Testing Analytics",
         description:
-            "Analyzed a real 90K-player mobile game experiment with two-proportion z-tests and 2,000-iteration bootstrap confidence intervals. Proved moving the gate hurt 7-day retention (p ≈ 0.001) and shipped a clear keep/rollback recommendation.",
+            "Analyzed a real 90K-player mobile game experiment with two-proportion z-tests and 2,000-iteration bootstrap confidence intervals. Seven-day retention fell by 0.83 percentage points (p = 0.0013). Recommended keeping the original gate.",
         tech: ["Python", "SciPy", "Pandas", "Plotly", "Streamlit", "Statistics"],
         github: "https://github.com/Saikushal185/ab-testing-analytics",
         category: "Data Analytics",
@@ -77,15 +77,15 @@ export const projects: Project[] = [
         featured: true,
         demo: "ab-testing-analytics",
         story: {
-            hook: "A mobile game moved one gate. Ninety thousand players answered.",
+            hook: "Moving a game’s first gate from level 30 to 40 reduced seven-day retention.",
             problem:
                 "Cookie Cats moved its first progression gate from level 30 to level 40, betting that later friction would keep players around longer. With 90K players split into two groups, the question was sharp: did the move help retention, or quietly bleed players away?",
             investigation:
                 "Two-proportion z-tests on 1-day and 7-day retention, backed by 2,000-iteration bootstrap confidence intervals so the conclusion didn't hinge on a single test. Every cut of the data pointed the same direction — the later gate lost players.",
             result:
-                "Moving the gate measurably hurt 7-day retention, and the evidence was strong enough to act on. The deliverable was a clear rollback recommendation, shipped with an interactive Streamlit dashboard so anyone could interrogate the experiment themselves.",
-            metric: "p ≈ 0.001",
-            metricLabel: "evidence against the move",
+                "Seven-day retention fell by 0.83 percentage points (p = 0.0013). The 95% bootstrap interval excluded zero. The one-day result was less conclusive (p = 0.0704). I recommended keeping the gate at level 30.",
+            metric: "−0.83 pp",
+            metricLabel: "7-day retention after moving the gate",
         },
     },
     {
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     {
         title: "Customer Segmentation Platform",
         description:
-            "Clustered 4,338 customers from 541K real retail transactions using RFM features and K-Means, validated with Elbow and Silhouette analysis. Named four actionable segments driving £8.9M revenue with per-segment marketing plans.",
+            "Clustered 4,338 customers from 541K real retail transactions using RFM features and K-Means, validated with Elbow and Silhouette analysis. Segmented £8.9M in historical revenue and proposed a marketing plan for each of four customer groups.",
         tech: ["Python", "K-Means", "Scikit-learn", "Pandas", "Streamlit"],
         github: "https://github.com/Saikushal185/customer-segmentation-platform",
         category: "Machine Learning",
