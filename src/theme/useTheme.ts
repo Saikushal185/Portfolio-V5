@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 
 export type Theme = "day" | "night";
 
@@ -10,8 +10,15 @@ const TRAVEL_MS = 900;
 const prefersReducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+let explicit: Theme | null = null;
+function preference() {
+    if (explicit) return explicit;
+    try { return localStorage.getItem(STORAGE_KEY); }
+    catch { return null; }
+}
+
 export function readInitialTheme(): Theme {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = preference();
     if (stored === "day" || stored === "night") return stored;
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
 }
@@ -21,7 +28,7 @@ export function useTheme() {
         typeof window === "undefined" ? "day" : readInitialTheme(),
     );
 
-    const apply = useCallback((next: Theme) => {
+    const apply = useCallback((next: Theme, manual = true) => {
         const root = document.documentElement;
 
         // The long cross-fade is switched on only for the duration of the move,
@@ -36,7 +43,11 @@ export function useTheme() {
             .querySelector('meta[name="theme-color"]')
             ?.setAttribute("content", next === "night" ? "#131A24" : "#FBEBD2");
 
-        localStorage.setItem(STORAGE_KEY, next);
+        if (manual) {
+            explicit = next;
+            try { localStorage.setItem(STORAGE_KEY, next); }
+            catch { /* Keep the in-memory preference for this tab. */ }
+        }
         setThemeState(next);
     }, []);
 
@@ -46,20 +57,19 @@ export function useTheme() {
     );
 
     // Follow the OS only while the visitor hasn't expressed a preference.
-    useEffect(() => {
+    useLayoutEffect(() => {
         const mq = window.matchMedia("(prefers-color-scheme: dark)");
         const onChange = (e: MediaQueryListEvent) => {
-            if (localStorage.getItem(STORAGE_KEY)) return;
-            apply(e.matches ? "night" : "day");
+            if (preference()) return;
+            apply(e.matches ? "night" : "day", false);
         };
         mq.addEventListener("change", onChange);
+        // Reconcile changes between first paint and listener registration.
+        const initial = readInitialTheme();
+        document.documentElement.dataset.theme = initial === "night" ? "dark" : "light";
+        setThemeState(initial);
         return () => mq.removeEventListener("change", onChange);
     }, [apply]);
-
-    // Keep the attribute honest if the pre-paint script and React ever disagree.
-    useEffect(() => {
-        document.documentElement.dataset.theme = theme === "night" ? "dark" : "light";
-    }, [theme]);
 
     return { theme, toggle, setTheme: apply };
 }
