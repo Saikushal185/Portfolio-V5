@@ -43,6 +43,27 @@ export interface BlogCollection {
 
 export const BLOG_POSTS: BlogPost[] = [
     {
+        id: "who-left-the-best-customer-segment",
+        slug: "who-left-the-best-customer-segment",
+        title: "Who Left the Best Customer Segment?",
+        excerpt: "A transition table reveals the churn that a stable segment count can hide.",
+        lede: "Suppose the top customer segment held 400 people in September and 400 in October. The line on the dashboard is perfectly flat. Then someone asks for the names behind it.",
+        body: [
+            { kind: 'h2', text: "Follow the same people" },
+            { kind: 'p', text: "Match the two monthly lists by customer ID. Say 310 people appear on both lists. That leaves 90 departures and 90 arrivals. Nearly a quarter of September’s top customers have moved out in a month." },
+            { kind: 'p', text: "The next question is where they went. Someone who slipped into the next spending band might be between orders. Someone whose purchase frequency fell to zero deserves a different conversation. I keep those destinations separate." },
+            { kind: 'h2', text: "Check whether the boundary moved" },
+            { kind: 'p', text: "If segment cutoffs are recalculated every month, a customer can move while their own spending stays exactly the same. I’d run October’s numbers against September’s cutoffs once and compare the two lists of departures." },
+            { kind: 'p', text: "That second pass gives the team a shorter list of customers whose behavior changed. It also saves the embarrassment of sending a win-back offer to someone who placed a large order yesterday." },
+        ],
+        category: "Data Analyst",
+        topic: "Customer analytics",
+        date: "2026-10-04",
+        readTime: "1 min read",
+        tags: ["Customer analytics","Data Analyst"],
+        popularity: 0,
+    },
+    {
         id: "a-forecast-that-gets-the-week-right-and-monday-wrong",
         slug: "a-forecast-that-gets-the-week-right-and-monday-wrong",
         title: "A Forecast That Gets the Week Right and Monday Wrong",
