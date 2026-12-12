@@ -43,6 +43,27 @@ export interface BlogCollection {
 
 export const BLOG_POSTS: BlogPost[] = [
     {
+        id: "when-the-right-citation-backs-the-wrong-answer",
+        slug: "when-the-right-citation-backs-the-wrong-answer",
+        title: "When the Right Citation Backs the Wrong Answer",
+        excerpt: "A small test for checking whether a passage actually supports the answer attached to it.",
+        lede: "A handbook says returns must be requested within 30 days. A customer asks how long a refund takes. The assistant says 30 days and links to the right handbook. Every word in the answer looks familiar. The clock starts at the wrong event.",
+        body: [
+            { kind: 'h2', text: "Read the claim without the link" },
+            { kind: 'p', text: "I split a time claim into three pieces. What starts the clock? What stops it? How much time can pass? In the handbook, the clock runs from purchase to a return request. The customer is asking about the interval between a refund being approved and the money arriving." },
+            { kind: 'p', text: "Even perfect retrieval of that paragraph leaves the question open. Fetching more paragraphs with the same phrase can make the answer look better sourced without improving it." },
+            { kind: 'h2', text: "Keep the near miss in the test set" },
+            { kind: 'p', text: "I’d pair the refund question with a second one asking how long a shopper has to request a return. Give the model the same passage both times. It should answer one and explain what information is missing for the other." },
+            { kind: 'p', text: "A useful review sheet has room for the exact supporting sentence. If I can’t underline both endpoints there, I leave the duration out of the answer." },
+        ],
+        category: "Data Scientist",
+        topic: "Retrieval",
+        date: "2026-11-04",
+        readTime: "1 min read",
+        tags: ["Retrieval","Data Scientist"],
+        popularity: 0,
+    },
+    {
         id: "who-left-the-best-customer-segment",
         slug: "who-left-the-best-customer-segment",
         title: "Who Left the Best Customer Segment?",
