@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Loader2, LogIn } from "lucide-react";
-import { supabase, isSupabaseConfigured } from "../../lib/supabase";
+import { request } from "../../lib/backend";
 
-export function AdminLogin() {
+export function AdminLogin({ onLogin }: { onLogin: (last: number) => void }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -10,21 +10,20 @@ export function AdminLogin() {
 
     const submit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!isSupabaseConfigured) {
-            setError("Supabase isn't configured in this environment.");
-            return;
-        }
-
+        if (busy) return;
         setBusy(true);
         setError("");
-
-        const { error: authError } = await supabase.auth.signInWithPassword({
-            email: email.trim(),
-            password,
-        });
-
-        if (authError) setError("That email and password didn't match.");
-        setBusy(false);
+        try {
+            const result = await request("login", { email: email.trim(), password });
+            if (result.status === 429) setError("Too many attempts. Wait 15 minutes and try again.");
+            else if (result.status === 401) setError("Check your email and password.");
+            else if (result.ok) onLogin((await result.json()).last);
+            else throw Error();
+        } catch {
+            setError("Sign-in unavailable. Try again later.");
+        } finally {
+            setBusy(false);
+        }
     };
 
     return (
