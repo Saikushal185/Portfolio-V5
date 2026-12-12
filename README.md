@@ -30,7 +30,7 @@
 Most portfolios lead with a grid of project cards. This one leads with **numbers**,
 because the work is analysis and the number *is* the finding:
 
-> `£8.9M` — revenue segmented into action  ·  `p ≈ 0.001` — evidence against the move  ·  `100K` — patient encounters modelled
+> `£8.9M` — revenue segmented into action  ·  `−0.83 pp` — evidence against the move  ·  `100K` — patient encounters modelled
 
 A project reaches the **findings wall** only if it has a headline metric and a
 four-beat story behind it. Everything else drops to a quieter grouped list —
@@ -109,13 +109,13 @@ re-renders the grain, doodles, starfield and wallpaper on every frame:
 **Supabase** · React Router 6 · Radix ScrollArea · Lucide
 
 Vite 5 and Tailwind 3 are pinned deliberately — the token system is built on
-Tailwind 3's `<alpha-value>` syntax and the project targets Node 18+.
+Tailwind 3's `<alpha-value>` syntax and the project targets Node 22.18+.
 
 ## Run it
 
 ```bash
 npm install
-cp .env.example .env.local   # Supabase URL + anon key
+cp .env.example .env.local   # see SUPABASE.md for all four settings
 npm run dev                  # http://localhost:5173
 ```
 
@@ -124,8 +124,7 @@ npm run build                # tsc + vite
 npm run preview
 ```
 
-The site builds and runs without the env vars — `isSupabaseConfigured`
-degrades the contact box and `/admin` gracefully.
+Without the server settings the contact form opens an email draft and the inbox stays offline.
 
 ## Layout
 
@@ -160,7 +159,7 @@ all derived from that data, so nothing goes stale.
 | `/contact` | anonymous note box |
 | `/blog` · `/blog/:slug` | writing |
 | `/privacy` · `/terms` | legal |
-| `/admin` | Supabase auth, message dashboard (lazy-loaded) |
+| `/admin` | Custom 404. The private inbox is excluded from site navigation and the sitemap. |
 
 Every section appears both on the landing page and as its own route, so the
 dedicated route carries the `canonical` and the landing page links through to it.
@@ -172,13 +171,12 @@ being used, played inside the story dialog with `preload="none"`. They're
 produced by driving the actual apps in a browser — see
 [`tools/README.md`](tools/README.md) to re-record.
 
-## Supabase
+## Contact, admin and review
 
-The contact box inserts `{ message, user_agent }` into a `messages` table — no
-name, no email, nothing tracked beyond the browser it was sent from, which is
-what the form promises. RLS should allow anonymous `insert` only, with `select`
-and `delete` restricted to authenticated users.
+See [the free setup guide](SUPABASE.md). The site can compose mail with no credentials.
+Configured builds send a note to a separate owner-only inbox.
 
----
-
-<p align="center"><sub>© 2026 Vittanala Sai Kushal</sub></p>
+Use Node 24, then run `npm ci`, `npm run lint`, `npm run build` and `npm test`.
+Tests use Edge by default. Set BROWSER_CHANNEL to chromium for Playwright Chromium.
+Run `npm run preview` to check the built pages and 404 status on port 4173.
+Every project has a shareable /projects/<repository-name> route.
