@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
@@ -26,7 +27,9 @@ interface Props {
  * route sits in the same light, and so the sun-arc control affects all of it.
  */
 export default function Page({ title, description, canonical, children }: Props) {
-    const url = canonical ? `${SITE}${canonical}` : SITE;
+    const { pathname } = useLocation();
+    const url = SITE + (canonical ?? pathname);
+    const hidden = pathname === "/admin" || title.startsWith("Not found");
 
     return (
         <div className="grain relative flex min-h-screen flex-col">
@@ -40,7 +43,8 @@ export default function Page({ title, description, canonical, children }: Props)
             <Helmet>
                 <title>{title}</title>
                 {description && <meta name="description" content={description} />}
-                {canonical && <link rel="canonical" href={url} />}
+                {!hidden && <link rel="canonical" href={url} />}
+                <meta name="robots" content={hidden ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
 
                 <meta property="og:title" content={title} />
                 <meta property="og:url" content={url} />
