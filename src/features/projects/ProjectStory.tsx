@@ -1,5 +1,6 @@
 import { Github, ArrowUpRight } from "lucide-react";
-import type { Project } from "../../data/projects";
+import { Link } from "react-router-dom";
+import { projectPath, type Project } from "../../data/projects";
 import { FadeIn } from "../../shared/motion/Reveal";
 import ScrollArea from "../../shared/components/ScrollArea";
 import {
@@ -42,7 +43,7 @@ export default function ProjectStory({
     /** Where the trigger lives — an expanded wall tile, or a "More work" row. */
     variant?: "tile" | "row";
 }) {
-    const { story, title, description, category, tech, demo, github } = project;
+    const { story, title, description, category, tech, demo } = project;
     if (!story) return null;
 
     const poster = demo ? `/video/${demo}-poster.webp` : null;
@@ -54,8 +55,7 @@ export default function ProjectStory({
                 // list item — an <a> nested inside a <button> is invalid markup
                 // and swallows keyboard activation on both.
                 <MorphingDialogTrigger
-                    className="w-full py-5 text-left"
-                    ariaLabel={`${title} — read the full story`}
+                    className="min-w-0 w-full py-5 text-left"
                 >
                     <span className="flex flex-col gap-1.5">
                         <MorphingDialogTitle className="font-display font-semibold text-ink">
@@ -78,7 +78,7 @@ export default function ProjectStory({
                         {story.hook}
                     </p>
 
-                    <MorphingDialogTrigger className="mt-6 rounded-pill border border-line bg-card px-5 py-2.5 shadow-raking transition-[border-color,box-shadow] duration-150 hover:border-sun/60 hover:shadow-lifted">
+                    <MorphingDialogTrigger ariaLabel={`Read the full story about ${title}`} className="mt-6 rounded-pill border border-line bg-card px-5 py-2.5 shadow-raking transition-[border-color,box-shadow] duration-150 hover:border-sun/60 hover:shadow-lifted">
                         <span className="flex items-center gap-2.5">
                             {/* Both of these also appear in the dialog — that pairing
                                 is what makes them travel between the two. */}
@@ -120,101 +120,114 @@ export default function ProjectStory({
                                 {category}
                             </MorphingDialogSubtitle>
 
-                            <MorphingDialogTitle className="mt-3 font-display text-section font-bold text-ink">
+                            <MorphingDialogTitle heading className="mt-3 pr-8 font-display text-section font-bold text-ink">
                                 {title}
                             </MorphingDialogTitle>
 
-                            {/* Not every project produced a number worth 48px of
-                                display type, and filling the slot with a weak one
-                                would be the exact thing this site argues against.
-                                Absent, the hook simply becomes the opening line. */}
-                            {story.metric && (
-                                <>
-                                    <p className="mt-6 font-display text-4xl font-extrabold leading-none text-ink">
-                                        {story.metric}
-                                    </p>
-                                    {story.metricLabel && (
-                                        <p className="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-faint">
-                                            {story.metricLabel}
-                                        </p>
-                                    )}
-                                </>
-                            )}
-
-                            {/* Was RevealText, which fires on scroll-into-view.
-                                Inside a portalled dialog that intersection never
-                                arrived, so the hook sat at opacity 0 — invisible
-                                on every story opened from a "More work" row,
-                                while the wall tiles got away with it because
-                                their copy had already been seen in the page.
-                                The dialog opening is the reveal here, so mount
-                                is the correct trigger. */}
-                            <FadeIn
-                                delay={0.15}
-                                className="mt-7 border-l-2 border-sun pl-5 font-prose text-xl italic leading-snug text-ink"
-                            >
-                                {story.hook}
-                            </FadeIn>
-
-                            {demo && (
-                                <figure className="mt-9">
-                                    <video
-                                        className="w-full rounded-card border border-line"
-                                        src={`/video/${demo}.webm`}
-                                        poster={`/video/${demo}-poster.webp`}
-                                        controls
-                                        muted
-                                        loop
-                                        playsInline
-                                        preload="none"
-                                    />
-                                    <figcaption className="mt-3 font-mono text-[0.7rem] uppercase tracking-widest text-ink-faint">
-                                        The dashboard, running
-                                    </figcaption>
-                                </figure>
-                            )}
-
-                            <div className="mt-10 space-y-8">
-                                {BEATS.map(({ key, label }, i) => (
-                                    <div key={key}>
-                                        <p className="eyebrow mb-3">{label}</p>
-                                        <FadeIn
-                                            delay={0.2 + i * 0.12}
-                                            className="max-w-readable text-ink-soft"
-                                        >
-                                            {story[key]}
-                                        </FadeIn>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-line pt-8">
-                                {tech.map((t) => (
-                                    <span
-                                        key={t}
-                                        className="rounded-pill border border-line px-3 py-1 font-mono text-[0.7rem] text-ink-soft"
-                                    >
-                                        {t}
-                                    </span>
-                                ))}
-                            </div>
-
-                            {github && (
-                                <a
-                                    href={github}
-                                    target="_blank"
-                                    rel="noreferrer noopener"
-                                    className="mt-8 inline-flex items-center gap-2 rounded-pill border border-line px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors duration-150 hover:border-sun/60 hover:text-sun"
-                                >
-                                    <Github className="h-4 w-4" aria-hidden="true" />
-                                    The code
-                                </a>
-                            )}
+                            <StoryDetails project={project} />
+                            <Link className="mt-6 block font-semibold text-sun underline underline-offset-4" to={projectPath(project)}>
+                                Open standalone story ↗
+                            </Link>
                         </div>
                     </ScrollArea>
 
                 </MorphingDialogContent>
             </MorphingDialogContainer>
         </MorphingDialog>
+    );
+}
+
+export function StoryDetails({ project }: { project: Project }) {
+    const { story, demo, tech, github } = project;
+    if (!story) return null;
+    return (
+        <>
+            {/* Not every project produced a number worth 48px of
+                display type, and filling the slot with a weak one
+                would be the exact thing this site argues against.
+                Absent, the hook simply becomes the opening line. */}
+            {story.metric && (
+                <>
+                    <p className="mt-6 font-display text-4xl font-extrabold leading-none text-ink">
+                        {story.metric}
+                    </p>
+                    {story.metricLabel && (
+                        <p className="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-faint">
+                            {story.metricLabel}
+                        </p>
+                    )}
+                </>
+            )}
+
+            {/* Was RevealText, which fires on scroll-into-view.
+                Inside a portalled dialog that intersection never
+                arrived, so the hook sat at opacity 0 — invisible
+                on every story opened from a "More work" row,
+                while the wall tiles got away with it because
+                their copy had already been seen in the page.
+                The dialog opening is the reveal here, so mount
+                is the correct trigger. */}
+            <FadeIn
+                delay={0.15}
+                className="mt-7 border-l-2 border-sun pl-5 font-prose text-xl italic leading-snug text-ink"
+            >
+                {story.hook}
+            </FadeIn>
+
+            {demo && (
+                <figure className="mt-9">
+                    <video
+                        className="w-full rounded-card border border-line"
+                        src={`/video/${demo}.webm`}
+                        poster={`/video/${demo}-poster.webp`}
+                        controls
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                    />
+                    <figcaption className="mt-3 font-mono text-[0.7rem] uppercase tracking-widest text-ink-faint">
+                        The dashboard, running
+                    </figcaption>
+                </figure>
+            )}
+
+            <div className="mt-10 space-y-8">
+                {BEATS.map(({ key, label }, i) => (
+                    <div key={key}>
+                        <p className="eyebrow mb-3">{label}</p>
+                        <FadeIn
+                            delay={0.2 + i * 0.12}
+                            className="max-w-readable text-ink-soft"
+                        >
+                            {story[key]}
+                        </FadeIn>
+                    </div>
+                ))}
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-line pt-8">
+                {tech.map((t) => (
+                    <span
+                        key={t}
+                        className="rounded-pill border border-line px-3 py-1 font-mono text-[0.7rem] text-ink-soft"
+                    >
+                        {t}
+                    </span>
+                ))}
+            </div>
+
+            {github && (
+                <a
+                    href={github}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="mt-8 inline-flex items-center gap-2 rounded-pill border border-line px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors duration-150 hover:border-sun/60 hover:text-sun"
+                >
+                    <Github className="h-4 w-4" aria-hidden="true" />
+                    The code
+                </a>
+            )}
+        </>
     );
 }

@@ -678,3 +678,8 @@ export const projects: Project[] = [
         },
     },
 ];
+
+/** Repository names are stable across changes to the display titles. */
+export function projectPath(project: Project) {
+    return "/projects/" + project.github.split("/").pop()!.toLowerCase();
+}

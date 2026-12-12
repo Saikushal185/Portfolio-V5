@@ -21,6 +21,7 @@ import Home from "./features/home/Home";
  * Admin is behind auth and never touched by most visitors, so it also drags
  * the Supabase client out of the shared path.
  */
+const ProjectPage = lazy(() => import("./features/projects/ProjectPage"));
 const ProjectsPage = lazy(() => import("./features/projects/ProjectsPage"));
 const AboutPage = lazy(() => import("./features/about/AboutPage"));
 const SkillsPage = lazy(() => import("./features/skills/SkillsPage"));
@@ -63,6 +64,7 @@ export default function App() {
                 <Suspense fallback={<Fallback />}>
                     <Routes>
                         <Route path="/" element={<Home />} />
+                        <Route path="/projects/:slug" element={<ProjectPage />} />
                         <Route path="/projects" element={<ProjectsPage />} />
                         <Route path="/about" element={<AboutPage />} />
                         <Route path="/skills" element={<SkillsPage />} />

@@ -25,7 +25,7 @@ export type MorphingDialogContextType = {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
   uniqueId: string;
-  triggerRef: React.RefObject<HTMLButtonElement | null>;
+  triggerRef: React.RefObject<HTMLButtonElement>;
 };
 
 const MorphingDialogContext =
@@ -53,6 +53,12 @@ function MorphingDialogProvider({
   const [isOpen, setIsOpen] = useState(false);
   const uniqueId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null!);
+
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !isOpen) triggerRef.current?.focus({ preventScroll: true });
+    wasOpen.current = isOpen;
+  }, [isOpen]);
 
   const contextValue = useMemo(
     () => ({
@@ -88,7 +94,6 @@ export type MorphingDialogTriggerProps = {
   children: React.ReactNode;
   className?: string;
   style?: React.CSSProperties;
-  triggerRef?: React.RefObject<HTMLButtonElement>;
   /**
    * Upstream hardcoded `aria-label={`Open dialog ${uniqueId}`}`, which overrides
    * the trigger's own text — so twenty-five project rows all announced as "Open
@@ -104,10 +109,9 @@ function MorphingDialogTrigger({
   children,
   className,
   style,
-  triggerRef,
   ariaLabel,
 }: MorphingDialogTriggerProps) {
-  const { setIsOpen, isOpen, uniqueId } = useMorphingDialog();
+  const { setIsOpen, isOpen, uniqueId, triggerRef } = useMorphingDialog();
 
   const handleClick = useCallback(() => {
     setIsOpen(!isOpen);
@@ -152,7 +156,7 @@ function MorphingDialogContent({
   className,
   style,
 }: MorphingDialogContentProps) {
-  const { setIsOpen, isOpen, uniqueId, triggerRef } = useMorphingDialog();
+  const { setIsOpen, isOpen, uniqueId } = useMorphingDialog();
   const containerRef = useRef<HTMLDivElement>(null!);
   const [firstFocusableElement, setFirstFocusableElement] =
     useState<HTMLElement | null>(null);
@@ -210,7 +214,7 @@ function MorphingDialogContent({
     } else {
       document.body.classList.remove('overflow-hidden');
       document.documentElement.classList.remove('dialog-open');
-      triggerRef.current?.focus();
+
     }
     return () => {
       // Unmounting while open — a route change from inside the dialog — would
@@ -218,7 +222,7 @@ function MorphingDialogContent({
       document.body.classList.remove('overflow-hidden');
       document.documentElement.classList.remove('dialog-open');
     };
-  }, [isOpen, triggerRef]);
+  }, [isOpen]);
 
   useClickOutside(containerRef, () => {
     if (isOpen) {
@@ -235,7 +239,7 @@ function MorphingDialogContent({
       role='dialog'
       aria-modal='true'
       aria-labelledby={`motion-ui-morphing-dialog-title-${uniqueId}`}
-      aria-describedby={`motion-ui-morphing-dialog-description-${uniqueId}`}
+      id={`motion-ui-morphing-dialog-content-${uniqueId}`}
     >
       {children}
     </motion.div>
@@ -307,12 +311,14 @@ function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
 }
 
 export type MorphingDialogTitleProps = {
+  heading?: boolean;
   children: React.ReactNode;
   className?: string;
   style?: React.CSSProperties;
 };
 
 function MorphingDialogTitle({
+  heading,
   children,
   className,
   style,
@@ -321,6 +327,7 @@ function MorphingDialogTitle({
 
   return (
     <motion.div
+      id={heading ? `motion-ui-morphing-dialog-title-${uniqueId}` : undefined}
       layoutId={`dialog-title-container-${uniqueId}`}
       className={className}
       style={style}
