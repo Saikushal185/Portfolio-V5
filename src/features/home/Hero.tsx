@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { profile } from "../../data/profile";
-import { projects } from "../../data/projects";
+import { projects, projectPath } from "../../data/projects";
 import ResumeDownload from "../../shared/components/ResumeDownload";
 import Wallpaper from "../../shared/components/Wallpaper";
 import { TextLoop } from "../../shared/motion/text-loop";
@@ -43,7 +43,7 @@ export default function Hero() {
                 this section's `overflow-hidden` clipped the difference instead of
                 scrolling: text cut off on the right on every phone, and the
                 findings column visibly out of line with everything above it. */}
-            <div className="shell relative z-10 grid gap-16 py-20 sm:py-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-20">
+            <div className="shell relative z-10 grid gap-10 sm:gap-16 py-20 sm:py-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-20">
                 <div className="min-w-0">
                     {/* A div, not a p: TextLoop wraps itself in a div, which is
                         invalid inside a p and made React re-parent it — the two
@@ -74,7 +74,7 @@ export default function Hero() {
                         speedReveal={1.4}
                         className="max-w-[12ch] font-display text-hero font-extrabold"
                     >
-                        The number is the point.
+                        Data science for decisions.
                     </RevealText>
 
                     <RevealText
@@ -85,7 +85,7 @@ export default function Hero() {
                         speedReveal={2.2}
                         className="mt-8 max-w-readable text-lg leading-relaxed text-ink-soft"
                     >
-                        {"I'm Sai Kushal. I turn messy, real-world data into an answer someone can act on — and then build the thing that keeps producing it: the pipeline, the dashboard, the retrieval system that cites its sources."}
+                        {"I'm Sai Kushal. I build models, dashboards and data pipelines that help teams decide what to ship, where to invest and when to change course."}
                     </RevealText>
 
                     <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -96,26 +96,26 @@ export default function Hero() {
                             See the work
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
-                        <a
-                            href={`mailto:${profile.email}`}
+                        <Link
+                            to="/contact"
                             className="inline-flex items-center gap-2 rounded-pill border border-line px-6 py-3.5 font-mono text-xs uppercase tracking-widest text-ink transition-colors duration-150 hover:border-sun/60 hover:text-sun"
                         >
                             Get in touch
-                        </a>
+                        </Link>
                     </div>
 
-                    <div className="mt-14">
+                    <div className="mt-8 sm:mt-14">
                         <ResumeDownload />
                     </div>
                 </div>
 
                 {/* Three real findings, stated flat. This is the thesis of the whole
                     site, so it sits level with the headline rather than under it. */}
-                <div className="min-w-0 lg:pt-4">
-                    <p className="eyebrow mb-5">Three things the data said</p>
+                <div className="min-w-0 rounded-card border border-line bg-card/95 p-5 shadow-raking sm:p-7 lg:mt-1">
+                    <p className="eyebrow mb-4">Three findings · Explore the work</p>
                     <RevealGroup preset="blur-slide" className="divide-y divide-line border-y border-line">
                         {findings.map((p) => (
-                            <div key={p.title} className="py-5">
+                            <Link key={p.title} to={projectPath(p)} className="group block rounded-sm py-4 hover:underline decoration-sun/60 underline-offset-4">
                                 <p className="font-display text-2xl font-bold text-sun">
                                     {p.story!.metric}
                                 </p>
@@ -123,9 +123,9 @@ export default function Hero() {
                                     {p.story!.hook}
                                 </p>
                                 <p className="mt-2 font-mono text-[0.7rem] uppercase tracking-widest text-ink-faint">
-                                    {p.title}
+                                    {p.title} <ArrowRight className="inline h-4 w-4 text-sun transition-transform group-hover:translate-x-1" aria-hidden="true" />
                                 </p>
-                            </div>
+                            </Link>
                         ))}
                     </RevealGroup>
                 </div>
