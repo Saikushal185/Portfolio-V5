@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useMemo } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "../../data/projects";
 import TileGrid, { type TileItem } from "../../shared/components/TileGrid";
@@ -14,7 +15,9 @@ export default function FindingsWall({
     featuredOnly = false,
     showFilters = false,
 }: Props) {
-    const [category, setCategory] = useState("All");
+    const [params, setParams] = useSearchParams();
+    const filter = params.get("category");
+    const setCategory = (value: string) => setParams(value === "All" ? {} : { category: value }, { replace: true });
 
     // Every project carries a story now, so having one no longer earns a tile —
     // otherwise the wall swallows the whole catalogue and stops being a curated
@@ -45,6 +48,7 @@ export default function FindingsWall({
         [onPage],
     );
 
+    const category = categories.find(item => item === filter) ?? "All";
     const shown = useMemo(
         () =>
             category === "All"
@@ -192,7 +196,7 @@ export default function FindingsWall({
                                             href={p.github}
                                             target="_blank"
                                             rel="noreferrer noopener"
-                                            aria-label={`${p.title} on GitHub`}
+                                            aria-label={`Code for ${p.title} on GitHub`}
                                             className="mt-5 flex shrink-0 items-center gap-1 font-mono text-[0.7rem] uppercase tracking-widest text-ink-faint transition-colors duration-150 hover:text-sun"
                                         >
                                             Code
