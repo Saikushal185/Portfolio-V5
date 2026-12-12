@@ -19,7 +19,7 @@ const pages = [
     ["/terms", "Terms and Conditions", "Terms for using this portfolio."],
     ...projects.map(p => [projectPath(p), p.title, p.description]),
     ...BLOG_POSTS.map(p => ["/blog/" + p.slug, p.title, p.excerpt]),
-    ["/admin", "Admin", "Private inbox.", true],
+    ["/porch-inbox-7k4m", "Admin", "Private inbox.", true],
     ["/404", "Not found", "This page does not exist.", true],
 ];
 const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");

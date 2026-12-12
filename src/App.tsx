@@ -75,7 +75,7 @@ export default function App() {
                         <Route path="/blog/:slug" element={<BlogPost />} />
                         <Route path="/privacy" element={<PrivacyPage />} />
                         <Route path="/terms" element={<TermsPage />} />
-                        <Route path="/admin" element={<AdminPage />} />
+                        <Route path="/porch-inbox-7k4m" element={<AdminPage />} />
                         <Route path="*" element={<NotFound />} />
                     </Routes>
                 </Suspense>

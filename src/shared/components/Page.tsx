@@ -29,7 +29,7 @@ interface Props {
 export default function Page({ title, description, canonical, children }: Props) {
     const { pathname } = useLocation();
     const url = SITE + (canonical ?? pathname);
-    const hidden = pathname === "/admin" || title.startsWith("Not found");
+    const hidden = pathname === "/porch-inbox-7k4m" || title.startsWith("Not found");
 
     return (
         <div className="grain relative flex min-h-screen flex-col">
