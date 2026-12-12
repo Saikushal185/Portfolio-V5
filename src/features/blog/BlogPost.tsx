@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { BLOG_POSTS } from "../../data/blogData";
 import Page from "../../shared/components/Page";
@@ -6,6 +6,7 @@ import NotFound from "../NotFound";
 
 export default function BlogPost() {
     const { slug } = useParams();
+    const { state } = useLocation();
     const post = BLOG_POSTS.find((p) => p.slug === slug);
 
     if (!post) return <NotFound />;
@@ -14,11 +15,11 @@ export default function BlogPost() {
         <Page title={`${post.title} — Sai Kushal`} description={post.excerpt}>
             <article className="shell py-20 sm:py-28">
                 <Link
-                    to="/blog"
+                    to={state?.category === post.category ? "/blog?category=" + encodeURIComponent(post.category) : "/blog"}
                     className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-widest text-ink-soft transition-colors duration-150 hover:text-sun"
                 >
                     <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-                    All writing
+                    {state?.category === post.category ? "Back to writing" : "All writing"}
                 </Link>
 
                 <header className="mt-10 max-w-readable">

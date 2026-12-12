@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { BLOG_POSTS, type BlogCategory } from "../../data/blogData";
@@ -8,8 +9,11 @@ import Section from "../../shared/components/Section";
 const CATEGORIES: (BlogCategory | "All")[] = ["All", "Data Analyst", "Data Scientist"];
 
 export default function BlogPage() {
-    const [category, setCategory] = useState<BlogCategory | "All">("All");
+    const [params, setParams] = useSearchParams();
+    const filter = params.get("category");
+    const setCategory = (value: string) => setParams(value === "All" ? {} : { category: value }, { replace: true });
 
+    const category = CATEGORIES.find(item => item === filter) ?? "All";
     const posts = useMemo(() => {
         const list =
             category === "All"
@@ -50,6 +54,7 @@ export default function BlogPage() {
                     {posts.map((post) => (
                         <li key={post.id}>
                             <Link
+                                state={{ category }}
                                 to={`/blog/${post.slug}`}
                                 className="group block py-7 transition-colors duration-150"
                             >
