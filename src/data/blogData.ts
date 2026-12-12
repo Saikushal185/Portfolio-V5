@@ -43,6 +43,27 @@ export interface BlogCollection {
 
 export const BLOG_POSTS: BlogPost[] = [
     {
+        id: "the-feature-that-arrives-five-minutes-late",
+        slug: "the-feature-that-arrives-five-minutes-late",
+        title: "The Feature That Arrives Five Minutes Late",
+        excerpt: "A timestamp check for models that score an event before the full record is available.",
+        lede: "A parcel leaves the sorting hub at 09:00. Its departure scan reaches the database at 09:05. A model scores delivery risk at 09:02. Should the training row include the scan?",
+        body: [
+            { kind: 'h2', text: "Give the record two clocks" },
+            { kind: 'p', text: "The event happened before the prediction, so a join on event time alone would include it. The live model had no way to see it yet. That five-minute gap is enough to give the historical model an unfair advantage." },
+            { kind: 'p', text: "I keep the event timestamp and the first time the scoring system could read the record. When reconstructing a prediction, I check both against the scoring cutoff. For this parcel the latest visible event might still be arrival at the hub." },
+            { kind: 'h2', text: "Replay a busy hour" },
+            { kind: 'p', text: "Pick an hour when the ingestion queue was long. Rebuild the features twice, first using event time alone and then using availability time too. Count how often the last known location changes." },
+            { kind: 'p', text: "If that count jumps during peak hours, I’d investigate the feed before tuning the model. The biggest improvement might come from getting the scan to the scorer a few minutes earlier." },
+        ],
+        category: "Data Scientist",
+        topic: "Model evaluation",
+        date: "2026-07-04",
+        readTime: "1 min read",
+        tags: ["Model evaluation","Data Scientist"],
+        popularity: 0,
+    },
+    {
         id: "the-refund-that-appeared-three-times",
         slug: "the-refund-that-appeared-three-times",
         title: "The Refund That Appeared Three Times",
