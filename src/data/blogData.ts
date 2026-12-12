@@ -43,6 +43,27 @@ export interface BlogCollection {
 
 export const BLOG_POSTS: BlogPost[] = [
     {
+        id: "which-twenty-cases-would-you-review",
+        slug: "which-twenty-cases-would-you-review",
+        title: "Which Twenty Cases Would You Review?",
+        excerpt: "A practical way to compare two rankings when the review queue has a fixed size.",
+        lede: "A team has time to inspect twenty flagged deliveries each morning. Two models produce a risk score for every parcel. Which score should decide what lands on the team’s desk?",
+        body: [
+            { kind: 'h2', text: "Draw the line at twenty" },
+            { kind: 'p', text: "Suppose the first model puts 12 genuinely late deliveries in its top twenty and the second puts 15 there. For that morning, the second list gives reviewers three more opportunities to intervene. That’s easy to explain to the person assigning the work." },
+            { kind: 'p', text: "I’d repeat the comparison separately for each morning. Taking the highest scores across an entire month can quietly spend most of the review budget on a few difficult days. Nobody can borrow Friday’s staff on Monday." },
+            { kind: 'h2', text: "Read the disagreements" },
+            { kind: 'p', text: "Put the two shortlists side by side and pull out the parcels that appear on just one list. Check whether those cases still had time for a reroute when the score was produced." },
+            { kind: 'p', text: "A case can be easy to predict and impossible to rescue. I’d track the count of actionable cases alongside the count that eventually arrived late. That keeps the evaluation close to the work the reviewers can actually do." },
+        ],
+        category: "Data Scientist",
+        topic: "Model selection",
+        date: "2026-05-04",
+        readTime: "1 min read",
+        tags: ["Model selection","Data Scientist"],
+        popularity: 0,
+    },
+    {
         id: 'analyst-metric-definitions',
         slug: 'metric-definitions-that-stop-cross-team-reporting-drift',
         title: 'Metric Definitions That Stop Cross-Team Reporting Drift',
