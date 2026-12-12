@@ -78,7 +78,7 @@ export default function Credentials() {
                                             {c.title}
                                         </span>
                                         <span className="mt-0.5 block font-mono text-[0.7rem] uppercase tracking-widest text-ink-faint">
-                                            {c.issuer}
+                                            {c.issuer}{c.link.includes("learn.microsoft.com") ? " · Exam overview" : c.link.includes("learn.mongodb.com") ? " · Learning portal" : " · View credential"}
                                         </span>
                                     </span>
 

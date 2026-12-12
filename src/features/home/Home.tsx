@@ -49,7 +49,7 @@ export default function Home() {
                 id="findings"
                 eyebrow="Selected findings"
                 title="What the data actually said."
-                lede="Each one opens into the problem, the investigation and the result — plus a clip of the thing running."
+                lede="Explore the problem, the investigation and the result. Four stories include a short demo."
             >
                 <FindingsWall featuredOnly />
 
