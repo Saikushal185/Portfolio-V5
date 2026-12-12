@@ -1,6 +1,8 @@
 node_modules
 dist
 dist-ssr
+test-results/
+playwright-report/
 *.local
 
 # Raw originals — full-size photos and uncut screen recordings.
