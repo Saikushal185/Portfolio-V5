@@ -3,12 +3,37 @@ import {createServer} from "vite";
 let server;
 test.beforeAll(async()=>{
     server=await createServer({mode:"test",envFile:false,define:{
-        "import.meta.env.VITE_INBOX_READY":JSON.stringify("yes")
+        "import.meta.env.VITE_INBOX_READY":JSON.stringify("yes"),
+        "import.meta.env.VITE_GA_MEASUREMENT_ID":JSON.stringify("G-TEST123456")
     },server:{host:"127.0.0.1",port:5197,strictPort:true}});
     await server.listen();
 });
 test.afterAll(async()=>{await server?.close()});
 const base="http://127.0.0.1:5197";
+test("opt-in only, no private routes or query strings",async({page})=>{
+    let tags=0;
+    await page.route("https://www.googletagmanager.com/**",route=>{
+        tags++;
+        return route.fulfill({contentType:"application/javascript",body:""});
+    });
+    await page.goto(base+"/about?private=test");
+    const choice=page.getByRole("button",{name:/Allow Google Analytics/});
+    await expect(choice).toBeAttached();
+    expect(tags).toBe(0);
+    await choice.click();
+    await expect.poll(()=>tags).toBe(1);
+    const events=await page.evaluate(()=>JSON.stringify(window.dataLayer));
+    expect(events).not.toContain("private");
+    expect(events.match(/page_view"/g)?.length).toBe(2); // send_page_view flag plus one event
+    for(const path of ["/contact","/porch-inbox-7k4m"]) {
+        await page.route("**/api/portfolio",r=>r.fulfill({status:401,json:{}}));
+        await page.goto(base+path);
+        await expect(page.locator("footer")).toBeAttached();
+        expect(await page.evaluate(()=>window.dataLayer)).toBeUndefined();
+    }
+    expect(tags).toBe(1);
+});
+
 test("failure, retry and slow note delivery",async({page})=>{
     let calls=0;
     let release;

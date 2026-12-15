@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import AnalyticsChoice from "./AnalyticsChoice";
 import { Github, Linkedin, Mail, Sun } from "lucide-react";
 import { profile } from "../../data/profile";
 import { SpinningText } from "../motion/spinning-text";
@@ -124,6 +125,7 @@ export default function Footer() {
             </div>
 
             <div className="shell border-t border-line py-6">
+                <AnalyticsChoice />
                 <p className="font-mono text-xs uppercase tracking-widest text-ink-faint">
                     © {new Date().getFullYear()} {profile.name}
                 </p>

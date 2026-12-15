@@ -14,7 +14,7 @@ export interface LegalDoc {
 
 export const privacyDoc: LegalDoc = {
     title: "Privacy Policy",
-    updated: "Last updated: January 2026",
+    updated: "Last updated: December 2026",
     sections: [
         {
             heading: "Introduction",
@@ -74,6 +74,7 @@ export const privacyDoc: LegalDoc = {
         {
             heading: "Cookies and Tracking",
             paragraphs: [
+                "If you opt in through the footer, Google Analytics uses cookies to count visits to selected public pages. You can turn it off in the same place. Contact and inbox pages are excluded.",
                 "The Website may use cookies, analytics scripts, or similar tracking technologies to enhance your browsing experience and understand how visitors use the site. You can adjust your browser or device settings to refuse cookies or notify you when cookies are being used; doing so may affect certain features.",
             ],
         },
