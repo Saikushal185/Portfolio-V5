@@ -4,21 +4,14 @@ import { useLocation } from "react-router-dom";
 const id = import.meta.env.VITE_GA_MEASUREMENT_ID;
 const allowed = new Set(["/", "/projects", "/blog", "/skills", "/about", "/credentials", "/coding", "/privacy", "/terms"]);
 const preference = "portfolio-analytics";
-let initialized = false;
+let frame: HTMLIFrameElement | undefined;
 let lastPath = "";
 
 declare global {
     interface Window {
-        dataLayer?: unknown[];
+        recordView?: (id: string, path: string) => void;
         [key: `ga-disable-${string}`]: boolean;
     }
-}
-
-// Google reads the arguments object from each dataLayer entry.
-function tag(...args: unknown[]) {
-    void args;
-    // eslint-disable-next-line prefer-rest-params
-    (window.dataLayer ??= []).push(arguments);
 }
 
 export default function AnalyticsChoice() {
@@ -30,29 +23,27 @@ export default function AnalyticsChoice() {
     const available = /^G-[A-Z0-9]{6,20}$/.test(id || "") && allowed.has(pathname);
     useEffect(() => {
         if (!available || !enabled) {
-            if (initialized) window[`ga-disable-${id}`] = true;
+            if (frame?.contentWindow) frame.contentWindow[`ga-disable-${id}`] = true;
+            frame?.remove();
+            frame = undefined;
             lastPath = "";
             return;
         }
-        window[`ga-disable-${id}`] = false;
-        if (!initialized) {
-            initialized = true;
-            const script = document.createElement("script");
-            script.async = true;
-            script.referrerPolicy = "no-referrer";
-            script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-            tag("js", new Date());
-            tag("config", id, {
-                send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-                page_location: location.origin + pathname, page_referrer: "",
-            });
-            document.head.append(script);
+        // Keep enhanced measurement listeners off the app's history, links and forms.
+        if (!frame) {
+            frame = document.createElement("iframe");
+            frame.tabIndex = -1;
+            frame.setAttribute("aria-hidden", "true");
+            frame.style.cssText = "position:fixed;width:1px;height:1px;visibility:hidden;pointer-events:none;border:0";
+            frame.title = "Google Analytics";
+            frame.referrerPolicy = "no-referrer";
+            frame.src = "/analytics.html";
+            frame.onload = () => frame?.contentWindow?.recordView?.(id, lastPath);
+            document.body.append(frame);
         }
         if (pathname !== lastPath) {
-            tag("event", "page_view", {
-                page_location: location.origin + pathname, page_referrer: "", page_title: pathname,
-            });
             lastPath = pathname;
+            frame.contentWindow?.recordView?.(id, pathname);
         }
     }, [available, enabled, pathname]);
     if (!available) return null;

@@ -22,9 +22,14 @@ test("opt-in only, no private routes or query strings",async({page})=>{
     expect(tags).toBe(0);
     await choice.click();
     await expect.poll(()=>tags).toBe(1);
-    const events=await page.evaluate(()=>JSON.stringify(window.dataLayer));
-    expect(events).not.toContain("private");
-    expect(events.match(/page_view"/g)?.length).toBe(2); // send_page_view flag plus one event
+    const events=await page.frameLocator('iframe[title="Google Analytics"]').locator("body")
+        .evaluate(()=>window.dataLayer.map(entry=>Array.from(entry)));
+    expect(JSON.stringify(events)).not.toContain("private");
+    expect(events[0]).toEqual(["set","send_page_view",false]);
+    expect(events.filter(([type,name])=>type==="event" && name==="page_view")).toHaveLength(1);
+    await page.getByRole("button",{name:/Turn off Google Analytics/}).click();
+    await expect(page.locator('iframe[title="Google Analytics"]')).toHaveCount(0);
+    await page.evaluate(()=>localStorage.setItem("portfolio-analytics","yes"));
     for(const path of ["/contact","/porch-inbox-7k4m"]) {
         await page.route("**/api/portfolio",r=>r.fulfill({status:401,json:{}}));
         await page.goto(base+path);

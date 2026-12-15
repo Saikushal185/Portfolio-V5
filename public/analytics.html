@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Portfolio analytics</title>
+<!-- Keep the empty, hidden document from reporting a completed scroll. -->
+<body style="min-height:2000px">
+<script>
+window.dataLayer = [];
+function gtag() { window.dataLayer.push(arguments); }
+let initialized = false;
+window.recordView = function(id, path) {
+    if (window === window.parent || !/^G-[A-Z0-9]{6,20}$/.test(id)) return;
+    if (!initialized) {
+        initialized = true;
+        gtag("set", "send_page_view", false);
+        gtag("js", new Date());
+        gtag("config", id, {
+            send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+            page_location: location.origin + path, page_referrer: ""
+        });
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.append(script);
+    }
+    gtag("event", "page_view", { page_location: location.origin + path, page_title: path, page_referrer: "" });
+};
+</script>
+</body>
+</html>
